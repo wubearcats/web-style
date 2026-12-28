@@ -11,36 +11,16 @@
 <body>
 <nav class="navbar navbar-expand navbar-dark site-nav px-3 flex-wrap">
     <a class="navbar-brand" href="index.html">Web Tool Style Guide</a>
-    <ul class="navbar-nav me-auto">
-        <li class="nav-item"><a class="nav-link active" aria-current="page" href="index.html">Guide</a></li>
-        <li class="nav-item"><a class="nav-link" href="examples/list.html">List page</a></li>
-        <li class="nav-item"><a class="nav-link" href="examples/edit.html">Edit page</a></li>
-    </ul>
 </nav>
 <main class="site-main guide">
 <nav class="toc" aria-label="Sections">
-    <a href="#pages">Whole pages</a><a href="#color">Color</a><a href="#type">Type</a><a href="#structure">Page structure</a>
+    <a href="#color">Color</a><a href="#type">Type</a><a href="#structure">Page structure</a>
     <a href="#buttons">Buttons</a><a href="#forms">Forms</a><a href="#tables">Tables</a><a href="#lists">Lists and cards</a>
     <a href="#navigation">Tabs and filters</a><a href="#status">Status</a><a href="#alerts">Alerts</a><a href="#writing">Writing</a>
 </nav>
 <div>
 <h1>How our internal tools look</h1>
 <p class="mb-5">White panels on warm paper, a cardinal bar with a gold rule, and thin gold lines for structure. This page runs on the same <a href="assets/site.css">site.css</a> the tools copy, so what you see here is what they get. The full rules are in <a href="https://github.com/wubearcats/web-style/blob/main/STYLE_GUIDE.md">STYLE_GUIDE.md</a>.</p>
-
-<section id="pages">
-<h2 class="h4">Whole pages</h2>
-<p>Every tool page is one of these two shapes: a list to scan, or one item to edit. The people and trips are made up.</p>
-<h3>Desktop</h3>
-<div class="frames">
-    <figure><figcaption>List page · <a href="examples/list.html">open</a></figcaption><iframe src="examples/list.html" title="List page"></iframe></figure>
-    <figure><figcaption>Edit page · <a href="examples/edit.html">open</a></figcaption><iframe src="examples/edit.html" title="Edit page"></iframe></figure>
-</div>
-<h3>Phone, 375px</h3>
-<div class="frames phones">
-    <figure><figcaption>List page on a phone · <a href="examples/list.html">open</a></figcaption><iframe src="examples/list.html" title="List page on a phone"></iframe></figure>
-    <figure><figcaption>Edit page on a phone · <a href="examples/edit.html">open</a></figcaption><iframe src="examples/edit.html" title="Edit page on a phone"></iframe></figure>
-</div>
-</section>
 
 <section id="color">
 <h2 class="h4">Color</h2>
@@ -145,10 +125,10 @@
 
 <section id="tables">
 <h2 class="h4">Tables</h2>
-<p>Use a table when people compare across columns. The name is the link, numbers align right, and a flagged row says why.</p>
+<p>Use a table when people compare across columns. The name is the link, numbers align right, and a flagged row says why. On a phone, each row becomes a block.</p>
 <div class="demo" data-source>
     <div class="card table-responsive">
-        <table class="table table-hover mb-0">
+        <table class="table table-hover table-stack mb-0">
             <thead><tr><th scope="col">Date</th><th scope="col">Athlete</th><th scope="col">Event</th><th scope="col" class="text-end">Mark</th></tr></thead>
             <tbody>
                 <tr><td class="text-nowrap">Sat, Oct 3</td><td><a href="#tables">Jordan Sample</a></td><td>200 Free</td><td class="mark-col text-end">1:52.34</td></tr>

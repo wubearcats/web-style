@@ -5,17 +5,55 @@ admin pages. It does not cover touch kiosks, digital signage, broadcast graphics
 embedded in another website.
 
 - `assets/site.css`: the theme. Every color, size and component named here is defined there.
-- `examples/list.html`, `examples/edit.html`: complete pages. Start from the closer one.
 - `index.html`: the same system as a visual reference, with copyable HTML for each component.
 
 ## Starting a tool
 
 1. Load Bootstrap 5.3.3 from jsDelivr, then a copy of `assets/site.css`, with a cache-busting `?v=<filemtime>`.
    Add the Bootstrap JS bundle only if the page uses the collapsing menu, a dropdown or another JS component.
-2. Copy the page shell (top bar, `main.site-main`, footer) from an example. In PHP, split it into
+2. Start from the page shell below. In PHP, split it into
    `includes/header.php` and `includes/footer.php`.
 3. Build with Bootstrap's classes plus the ones below. Add tool-specific CSS only at the end of `site.css`, using the
    `--wu-*` variables. Don't add new hex colors or edit the shared part in one tool: change the master copy.
+
+```html
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Visits — Tool Name</title>
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css">
+    <link rel="stylesheet" href="assets/site.css">
+</head>
+<body>
+<nav class="navbar navbar-expand-md navbar-dark site-nav px-3">
+    <a class="navbar-brand" href="/">Tool Name</a>
+    <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#nav" aria-controls="nav" aria-expanded="false" aria-label="Menu">
+        <span class="navbar-toggler-icon"></span>
+    </button>
+    <div class="collapse navbar-collapse" id="nav">
+        <ul class="navbar-nav me-auto">
+            <li class="nav-item"><a class="nav-link active" aria-current="page" href="/">Visits</a></li>
+            <li class="nav-item"><a class="nav-link" href="/review">Review <span class="badge bg-warning">3</span></a></li>
+        </ul>
+        <span class="navbar-text">Signed-in Name</span>
+    </div>
+</nav>
+<main class="site-main">
+    <div class="page-head">
+        <h1>Upcoming visits</h1>
+        <a class="btn btn-primary" href="/visit">Add a visit</a>
+    </div>
+    <!-- alerts, tabs, filters, content -->
+</main>
+<footer class="site-footer">Willamette University Athletics · Tool Name</footer>
+<script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
+</body>
+</html>
+```
+
+With three links or fewer, use `navbar-expand flex-wrap` and drop the menu button, the collapse wrapper and the script.
 
 If a strict Content-Security-Policy rules out Bootstrap, write the same look in plain CSS from the `--wu-*` variables.
 
@@ -139,7 +177,7 @@ headers use `<th scope="col">`. Everything works with a keyboard.
 
 ## Checklist
 
-- [ ] Top bar, page head and footer match the examples
+- [ ] Top bar, page head and footer match the page shell
 - [ ] One filled button; destructive actions outlined in `--wu-danger`
 - [ ] No hex colors outside `:root`, no extra fonts, no Bootstrap blue
 - [ ] No state shown by color alone
