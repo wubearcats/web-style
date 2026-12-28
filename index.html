@@ -1,0 +1,291 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Willamette Web Tool Style Guide</title>
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css">
+    <link rel="stylesheet" href="assets/site.css">
+    <link rel="stylesheet" href="assets/guide.css">
+</head>
+<body>
+<nav class="navbar navbar-expand navbar-dark site-nav px-3 flex-wrap">
+    <a class="navbar-brand" href="index.html">Web Tool Style Guide</a>
+    <ul class="navbar-nav me-auto">
+        <li class="nav-item"><a class="nav-link active" aria-current="page" href="index.html">Guide</a></li>
+        <li class="nav-item"><a class="nav-link" href="examples/list.html">List page</a></li>
+        <li class="nav-item"><a class="nav-link" href="examples/edit.html">Edit page</a></li>
+    </ul>
+</nav>
+<main class="site-main guide">
+<nav class="toc" aria-label="Sections">
+    <a href="#pages">Whole pages</a><a href="#color">Color</a><a href="#type">Type</a><a href="#structure">Page structure</a>
+    <a href="#buttons">Buttons</a><a href="#forms">Forms</a><a href="#tables">Tables</a><a href="#lists">Lists and cards</a>
+    <a href="#navigation">Tabs and filters</a><a href="#status">Status</a><a href="#alerts">Alerts</a><a href="#writing">Writing</a>
+</nav>
+<div>
+<h1>How our internal tools look</h1>
+<p class="mb-5">White panels on warm paper, a cardinal bar with a gold rule, and thin gold lines for structure. This page runs on the same <a href="assets/site.css">site.css</a> the tools copy, so what you see here is what they get. The full rules are in <a href="https://github.com/wubearcats/web-style/blob/main/STYLE_GUIDE.md">STYLE_GUIDE.md</a>.</p>
+
+<section id="pages">
+<h2 class="h4">Whole pages</h2>
+<p>Every tool page is one of these two shapes: a list to scan, or one item to edit. The people and trips are made up.</p>
+<h3>Desktop</h3>
+<div class="frames">
+    <figure><figcaption>List page · <a href="examples/list.html">open</a></figcaption><iframe src="examples/list.html" title="List page"></iframe></figure>
+    <figure><figcaption>Edit page · <a href="examples/edit.html">open</a></figcaption><iframe src="examples/edit.html" title="Edit page"></iframe></figure>
+</div>
+<h3>Phone, 375px</h3>
+<div class="frames phones">
+    <figure><figcaption>List page on a phone · <a href="examples/list.html">open</a></figcaption><iframe src="examples/list.html" title="List page on a phone"></iframe></figure>
+    <figure><figcaption>Edit page on a phone · <a href="examples/edit.html">open</a></figcaption><iframe src="examples/edit.html" title="Edit page on a phone"></iframe></figure>
+</div>
+</section>
+
+<section id="color">
+<h2 class="h4">Color</h2>
+<p>The ratio is contrast against the page background. Text needs 4.5 or more, so colors marked "not for text" are for fills, borders and rules.</p>
+<h3>Brand</h3>
+<div class="swatches" data-colors="red:Top bar, headings, links, primary button|red-dark:Hover and pressed|red-tint:Background of a bad tag|gold:Rules and borders; text only on red|gold-dark:Gold as text|gold-tint:Hover, card caps, info"></div>
+<h3>Neutrals</h3>
+<div class="swatches" data-colors="ink:Body text|label:Form labels|muted:All secondary text|paper:Page background|line:Borders and dividers|field:Input borders"></div>
+<h3>Status</h3>
+<div class="swatches" data-colors="green:Done, live|orange:Scheduled, with ink text|amber:Needs a look|amber-ink:Amber as text|danger:Errors, destructive actions|off:To do"></div>
+<div class="pair">
+    <div><b>Do</b><span class="status bad">Needs a new booking</span><br><span class="small">The state is in the words. Color backs it up.</span></div>
+    <div class="dont"><b>Don't</b><span style="color: var(--wu-gold)">Gold text on a light page</span><br><span class="small">It is too faint to read. Use dark gold.</span></div>
+</div>
+</section>
+
+<section id="type">
+<h2 class="h4">Type</h2>
+<p>One family everywhere: the system font. No web fonts and no serif headings. Monospace is for marks, codes and raw data.</p>
+<div class="demo" data-source>
+    <h1>Page title</h1>
+    <h2 class="h4">Section</h2>
+    <h3 class="h5">Subsection</h3>
+    <p>Body text is 1rem in ink, with <a href="#type">links in red</a>.</p>
+    <p class="status-line">Secondary text is smaller and muted.</p>
+    <p class="mark-col">1:52.34</p>
+</div>
+</section>
+
+<section id="structure">
+<h2 class="h4">Page structure</h2>
+<p>The bar holds the tool's name, its main pages and who is signed in. Below it, the page head carries the title and the one main action.</p>
+<div class="demo flush" data-source>
+    <nav class="navbar navbar-expand navbar-dark site-nav px-3 flex-wrap" aria-label="Example">
+        <a class="navbar-brand" href="#structure">Tool Name</a>
+        <ul class="navbar-nav me-auto">
+            <li class="nav-item"><a class="nav-link active" aria-current="page" href="#structure">Visits</a></li>
+            <li class="nav-item"><a class="nav-link" href="#structure">Review <span class="badge bg-warning">3</span></a></li>
+        </ul>
+        <span class="navbar-text">Sam Example</span>
+    </nav>
+    <div class="p-3">
+        <div class="page-head">
+            <h1>Upcoming visits</h1>
+            <a class="btn btn-primary" href="#structure">Add a visit</a>
+        </div>
+    </div>
+    <footer class="site-footer">Willamette University Athletics · Tool Name</footer>
+</div>
+</section>
+
+<section id="buttons">
+<h2 class="h4">Buttons</h2>
+<p>One filled button per page or form. Destructive actions are outlined and kept away from Save, because solid red already means "main action".</p>
+<div class="demo d-flex flex-wrap gap-2 align-items-center" data-source>
+    <button class="btn btn-primary" type="button">Save visit</button>
+    <button class="btn btn-outline-secondary" type="button">Add another</button>
+    <button class="btn btn-outline-danger" type="button">Delete visit</button>
+    <button class="btn btn-primary" type="button" disabled>Saving…</button>
+    <button class="btn btn-sm btn-outline-secondary" type="button">Small, for tables</button>
+</div>
+<div class="pair">
+    <div><b>Do</b><button class="btn btn-primary" type="button">Approve and schedule</button> <button class="btn btn-outline-secondary" type="button">Preview</button></div>
+    <div class="dont"><b>Don't</b><button class="btn btn-primary" type="button">Submit</button> <button class="btn btn-primary" type="button">OK</button></div>
+</div>
+</section>
+
+<section id="forms">
+<h2 class="h4">Forms</h2>
+<p>Labels go above, help goes below. Mark the optional fields. Click into a field to see focus.</p>
+<div class="demo" data-source>
+    <div class="row g-3">
+        <div class="col-sm-6">
+            <label class="form-label" for="f-name">Name</label>
+            <input class="form-control" id="f-name" value="Jordan Sample">
+        </div>
+        <div class="col-sm-6">
+            <label class="form-label" for="f-town">Hometown (optional)</label>
+            <input class="form-control" id="f-town" aria-describedby="f-town-help">
+            <div class="form-text" id="f-town-help">Appears on public screens.</div>
+        </div>
+        <div class="col-sm-6">
+            <label class="form-label" for="f-sport">Sport</label>
+            <select class="form-select" id="f-sport"><option>Choose…</option><option>Swimming</option></select>
+        </div>
+        <div class="col-sm-6">
+            <label class="form-label" for="f-time">Post time</label>
+            <input class="form-control is-invalid" id="f-time" value="25:00" aria-describedby="f-time-error">
+            <div class="invalid-feedback" id="f-time-error">Use a 24-hour time like 9:00 or 13:30.</div>
+        </div>
+        <div class="col-sm-6">
+            <label class="form-label" for="f-off">Imported from Presto</label>
+            <input class="form-control" id="f-off" value="Can't be edited here" disabled>
+        </div>
+        <div class="col-sm-6 align-self-end">
+            <div class="form-check"><input class="form-check-input" type="checkbox" id="f-check" checked><label class="form-check-label" for="f-check">Show on signage</label></div>
+            <div class="form-check"><input class="form-check-input" type="checkbox" id="f-check2"><label class="form-check-label" for="f-check2">Email the coach</label></div>
+        </div>
+    </div>
+</div>
+</section>
+
+<section id="tables">
+<h2 class="h4">Tables</h2>
+<p>Use a table when people compare across columns. The name is the link, numbers align right, and a flagged row says why.</p>
+<div class="demo" data-source>
+    <div class="card table-responsive">
+        <table class="table table-hover mb-0">
+            <thead><tr><th scope="col">Date</th><th scope="col">Athlete</th><th scope="col">Event</th><th scope="col" class="text-end">Mark</th></tr></thead>
+            <tbody>
+                <tr><td class="text-nowrap">Sat, Oct 3</td><td><a href="#tables">Jordan Sample</a></td><td>200 Free</td><td class="mark-col text-end">1:52.34</td></tr>
+                <tr class="attention"><td class="text-nowrap">Sat, Oct 3</td><td><a href="#tables">Riley Placeholder</a> <span class="tag tag-flag">Check spelling</span></td><td>100 Fly</td><td class="mark-col text-end">58.91</td></tr>
+                <tr class="cancelled"><td class="text-nowrap">Sat, Oct 10</td><td><a href="#tables">Casey Example</a> <span class="tag">Withdrawn</span></td><td>50 Free</td><td class="mark-col text-end">24.70</td></tr>
+            </tbody>
+        </table>
+    </div>
+</div>
+</section>
+
+<section id="lists">
+<h2 class="h4">Lists and cards</h2>
+<p>Use a row list when people scan for one item and open it. Use a card for a group of related facts or fields.</p>
+<h3>Row list</h3>
+<div class="demo" data-source>
+    <h2 class="day-head mt-0">Today, Saturday, October 3, 2026</h2>
+    <a class="list-row" href="#lists"><strong>Volleyball</strong><span class="detail">Jordan Sample, Riley Placeholder</span><span class="status live">On the screens now</span></a>
+    <a class="list-row" href="#lists"><strong>Men's Golf</strong><span class="detail">Casey Example</span><span class="status">Goes up today at 8:00 AM</span></a>
+</div>
+<h3>Card with facts</h3>
+<div class="demo" data-source>
+    <div class="card">
+        <div class="card-header">Game</div>
+        <div class="card-body">
+            <dl class="facts"><dt>Opponent</dt><dd>Example College</dd><dt>Starts</dt><dd>Sat, Oct 3, 7:00 PM</dd><dt>Venue</dt><dd>Main gym</dd></dl>
+        </div>
+    </div>
+</div>
+</section>
+
+<section id="navigation">
+<h2 class="h4">Tabs and filters</h2>
+<p>Tabs switch between views of the same thing. Filters are selects that reload the page, so a filtered view has its own link.</p>
+<div class="demo" data-source>
+    <ul class="nav nav-pills mb-3">
+        <li class="nav-item"><a class="nav-link active" aria-current="page" href="#navigation">Swimming</a></li>
+        <li class="nav-item"><a class="nav-link" href="#navigation">Track &amp; Field</a></li>
+        <li class="nav-item"><a class="nav-link" href="#navigation">Volleyball</a></li>
+    </ul>
+    <form class="filters">
+        <select class="form-select" aria-label="Season"><option>2026–27</option></select>
+        <select class="form-select" aria-label="Location"><option>Home and away</option></select>
+        <span class="status-line">12 events</span>
+    </form>
+</div>
+</section>
+
+<section id="status">
+<h2 class="h4">Status</h2>
+<p>Four forms, one job each.</p>
+<div class="demo" data-source>
+    <dl class="facts">
+        <dt>Sentence</dt><dd><span class="status live">On the screens now</span> · <span class="status">Goes up Friday</span> · <span class="status bad">Not sent</span></dd>
+        <dt>Tag</dt><dd><span class="tag">Neutral</span> <span class="tag tag-home">Home</span> <span class="tag tag-flag">Changed</span> <span class="tag tag-bad">Failed</span></dd>
+        <dt>Steps</dt><dd><span class="chip">P</span> to do <span class="chip scheduled ms-2">G</span> scheduled <span class="chip done ms-2">A</span> done <span class="chip bad ms-2">B</span> needs attention</dd>
+        <dt>Count</dt><dd>Review <span class="badge bg-warning">3</span></dd>
+    </dl>
+</div>
+</section>
+
+<section id="alerts">
+<h2 class="h4">Alerts</h2>
+<p>At the top of the page, after an action or when something needs a look.</p>
+<div class="demo" data-source>
+    <div class="alert alert-success" role="alert">Saved. The signage folder is up to date.</div>
+    <div class="alert alert-info" role="alert">Nothing changed.</div>
+    <div class="alert alert-warning" role="alert">2 events changed in Presto after being sent. <a class="alert-link" href="#alerts">Review them</a></div>
+    <div class="alert alert-danger" role="alert">Not deleted: 3 events use this opponent.</div>
+</div>
+<h3>Waiting</h3>
+<p><button class="btn btn-outline-secondary" type="button" id="show-busy">Show for 2 seconds</button></p>
+<template id="busy"><div class="busy-overlay" role="status"><div class="busy-box">Making the graphics…</div></div></template>
+</section>
+
+<section id="writing">
+<h2 class="h4">Writing</h2>
+<p>Plain words and sentence case. Say what happened, or what to do next.</p>
+<div class="card table-responsive">
+    <table class="table mb-0">
+        <thead><tr><th scope="col">Where</th><th scope="col">Write</th><th scope="col">Not</th></tr></thead>
+        <tbody>
+            <tr><td>Button</td><td>Add a visit</td><td>Submit</td></tr>
+            <tr><td>Result</td><td>Added jsmith.</td><td>Success!</td></tr>
+            <tr><td>Error</td><td>Post time must be a 24-hour time like 9:00 or 13:30.</td><td>Invalid input</td></tr>
+            <tr><td>Confirm</td><td>Delete this visit and its recruits? This can't be undone.</td><td>Are you sure?</td></tr>
+            <tr><td>Empty list</td><td>No upcoming visits. Add one, and its welcome image goes on the screens on the day.</td><td>No data</td></tr>
+            <tr><td>Date and time</td><td>Sat, Oct 3, 7:00 PM</td><td>10/03/26 19:00</td></tr>
+        </tbody>
+    </table>
+</div>
+</section>
+
+</div>
+</main>
+<footer class="site-footer">Willamette University Athletics · Web Tool Style Guide</footer>
+<script>
+(function () {
+    // Swatches read their values from site.css, so they can't go out of date.
+    var css = getComputedStyle(document.documentElement);
+    function lum(hex) {
+        var c = [1, 3, 5].map(function (i) {
+            var v = parseInt(hex.substr(i, 2), 16) / 255;
+            return v <= .03928 ? v / 12.92 : Math.pow((v + .055) / 1.055, 2.4);
+        });
+        return .2126 * c[0] + .7152 * c[1] + .0722 * c[2];
+    }
+    var paper = lum(css.getPropertyValue('--wu-paper').trim());
+    document.querySelectorAll('[data-colors]').forEach(function (box) {
+        box.dataset.colors.split('|').forEach(function (item) {
+            var p = item.split(':'), name = '--wu-' + p[0], hex = css.getPropertyValue(name).trim(), l = lum(hex);
+            var ratio = (Math.max(l, paper) + .05) / (Math.min(l, paper) + .05);
+            var el = document.createElement('div');
+            el.className = 'swatch';
+            el.innerHTML = '<i style="background:' + hex + '"></i><div><code>' + name + '</code><span>' + hex + ' · ' + ratio.toFixed(1) +
+                (ratio < 4.5 ? ', not for text' : '') + '</span><span>' + p[1] + '</span></div>';
+            box.appendChild(el);
+        });
+    });
+    // "Show HTML" is taken from the example itself.
+    document.querySelectorAll('[data-source]').forEach(function (demo) {
+        var lines = demo.innerHTML.replace(/^\s*\n|\s+$/g, '').split('\n');
+        var indent = Math.min.apply(null, lines.filter(function (l) { return l.trim(); }).map(function (l) { return l.search(/\S/); }));
+        var d = document.createElement('details'), pre = document.createElement('pre');
+        d.className = 'source';
+        d.innerHTML = '<summary>Show HTML</summary>';
+        pre.textContent = lines.map(function (l) { return l.slice(indent); }).join('\n');
+        pre.tabIndex = 0;
+        d.appendChild(pre);
+        demo.after(d);
+    });
+    document.querySelectorAll('.demo form').forEach(function (f) { f.addEventListener('submit', function (e) { e.preventDefault(); }); });
+    document.getElementById('show-busy').addEventListener('click', function () {
+        document.body.appendChild(document.getElementById('busy').content.cloneNode(true));
+        setTimeout(function () { document.querySelector('.busy-overlay').remove(); }, 2000);
+    });
+})();
+</script>
+</body>
+</html>

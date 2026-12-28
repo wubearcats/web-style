@@ -1,0 +1,105 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Spokane — Travel Planner</title>
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css">
+    <link rel="stylesheet" href="../assets/site.css">
+</head>
+<body>
+<nav class="navbar navbar-expand-md navbar-dark site-nav px-3">
+    <a class="navbar-brand" href="list.html">Travel Planner</a>
+    <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#nav" aria-controls="nav" aria-expanded="false" aria-label="Menu">
+        <span class="navbar-toggler-icon"></span>
+    </button>
+    <div class="collapse navbar-collapse" id="nav">
+        <ul class="navbar-nav me-auto">
+            <li class="nav-item"><a class="nav-link active" href="list.html">Trips <span class="badge bg-warning">1</span></a></li>
+            <li class="nav-item"><a class="nav-link" href="#">Hotels</a></li>
+            <li class="nav-item"><a class="nav-link" href="#">Rosters</a></li>
+            <li class="nav-item dropdown">
+                <a class="nav-link dropdown-toggle" href="#" role="button" data-bs-toggle="dropdown" aria-expanded="false">Admin</a>
+                <div class="dropdown-menu">
+                    <a class="dropdown-item" href="#">Users</a>
+                    <a class="dropdown-item" href="#">Change history</a>
+                </div>
+            </li>
+        </ul>
+        <span class="navbar-text">Sam Example</span>
+    </div>
+</nav>
+<main class="site-main">
+<div class="page-head">
+    <h1>Football to Spokane</h1>
+    <a href="list.html">All trips</a>
+</div>
+<div class="alert alert-danger" role="alert">Not saved. The return must be after the departure.</div>
+<form id="trip">
+    <div class="row g-3 mb-4">
+        <div class="col-sm-6">
+            <label class="form-label" for="sport">Sport</label>
+            <select class="form-select" id="sport" required><option>Football</option><option>Women's Soccer</option></select>
+        </div>
+        <div class="col-sm-6">
+            <label class="form-label" for="people">People traveling</label>
+            <input class="form-control" type="number" id="people" min="1" value="74" required>
+        </div>
+        <div class="col-sm-6">
+            <label class="form-label" for="leave">Leaves</label>
+            <input class="form-control" type="datetime-local" id="leave" value="2026-10-09T10:00" required>
+        </div>
+        <div class="col-sm-6">
+            <label class="form-label" for="back">Returns</label>
+            <input class="form-control is-invalid" type="datetime-local" id="back" value="2026-10-08T21:00" aria-describedby="back-error" required>
+            <div class="invalid-feedback" id="back-error">This is before the trip leaves.</div>
+        </div>
+        <div class="col-12">
+            <label class="form-label" for="notes">Notes for the driver (optional)</label>
+            <textarea class="form-control" id="notes" rows="3" aria-describedby="notes-help"></textarea>
+            <div class="form-text" id="notes-help">Printed on the bus sheet. Don't include phone numbers.</div>
+        </div>
+        <div class="col-12">
+            <div class="form-check">
+                <input class="form-check-input" type="checkbox" id="meals" checked>
+                <label class="form-check-label" for="meals">Order meals for this trip</label>
+            </div>
+        </div>
+    </div>
+    <button class="btn btn-primary">Save trip</button>
+    <a class="btn btn-outline-secondary" href="list.html">Cancel</a>
+</form>
+<h2 class="h4">Hotel</h2>
+<div class="card"><div class="card-body">
+    <dl class="facts">
+        <dt>Booked for</dt><dd>Thu, Oct 8 <span class="tag tag-flag">Trip is now Oct 9</span></dd>
+        <dt>Rooms</dt><dd>38</dd>
+        <dt>Status</dt><dd><span class="status bad">Needs a new booking</span></dd>
+    </dl>
+</div></div>
+<div class="d-flex flex-wrap align-items-center justify-content-between gap-2 mt-4">
+    <span class="status-line">Last saved by Sam Example, Sep 14, 2026, 9:12 AM.</span>
+    <button class="btn btn-sm btn-outline-danger" type="button" id="delete">Delete trip</button>
+</div>
+</main>
+<footer class="site-footer">Willamette University Athletics · Travel Planner</footer>
+<script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
+<script>
+(function () {
+    var form = document.getElementById('trip'), dirty = false;
+    form.addEventListener('input', function () { dirty = true; });
+    form.addEventListener('submit', function (e) {
+        e.preventDefault();                     // example only: a real tool posts, redirects and shows an alert
+        dirty = false;
+        var b = form.querySelector('.btn-primary');
+        b.disabled = true; b.textContent = 'Saving…';
+        setTimeout(function () { b.disabled = false; b.textContent = 'Save trip'; }, 1200);
+    });
+    window.addEventListener('beforeunload', function (e) { if (dirty) e.preventDefault(); });
+    document.getElementById('delete').addEventListener('click', function () {
+        confirm("Delete the Spokane trip and its hotel booking? This can't be undone.");
+    });
+})();
+</script>
+</body>
+</html>
